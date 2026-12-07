@@ -253,6 +253,16 @@
     [self.manager unlockFloor];
 }
 
+- (void)snapToGraph:(BOOL)enabled
+{
+    [self.manager snapToGraph:enabled];
+}
+
+- (void)snapToGraphWithParameters:(IASnapParameters *)snapParameters
+{
+    [self.manager snapToGraphWithParameters:snapParameters];
+}
+
 /**
  * Start monitoring wayfinding updates.
  * @param request A wayfinding request to destination.

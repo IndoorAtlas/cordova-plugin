@@ -89,6 +89,8 @@ function IndoorAtlas() {
   var initialized = false;
   var indoorLock = null;
   var floorLock = null;
+  var snapToGraphEnabled = false;
+  var snapParameters = null;
   var wayfindingDestination = null;
   var positioningOptions = null;
   var orientationFilter = null;
@@ -200,6 +202,8 @@ function IndoorAtlas() {
     // handle floor and indoor locks if set before initialized
     if (indoorLock !== null) self.lockIndoors(indoorLock);
     if (floorLock !== null) self.lockFloor(floorLock);
+    if (snapParameters !== null) self.snapToGraphWithParameters(snapParameters);
+    else if (snapToGraphEnabled) self.snapToGraph(snapToGraphEnabled);
 
     if (callbacks.onWayfindingRoute) {
       requestWayfinding();
@@ -238,6 +242,8 @@ function IndoorAtlas() {
     // reset locks
     indoorLock = null;
     floorLock = null;
+    snapToGraphEnabled = false;
+    snapParameters = null;
   }
 
   function watchIBeacons() {
@@ -772,6 +778,49 @@ function IndoorAtlas() {
     floorLock = null;
     if (initialized) native('unlockFloor', []);
     // else handled in startPositioning
+    return self;
+  };
+
+ /**
+  * Enable or disable snap-to-graph, which snaps location output to the nearest point on the wayfinding graph or route.
+  * Note that snapping has no effect with single-shot wayfinding.
+  *
+  * @param {boolean} enabled whether snap-to-graph should be enabled
+  * @return {object} returns `this` to allow chaining
+  * @example IndoorAtlas.snapToGraph(true);
+  */
+  this.snapToGraph = function(enabled) {
+    snapToGraphEnabled = !!enabled;
+    snapParameters = null;
+    if (initialized) native('snapToGraph', [snapToGraphEnabled]);
+    return self;
+  };
+
+ /**
+  * Enable snap-to-graph with given parameters, which control how a location output may be moved ("snapped")
+  * onto the nearest wayfinding graph edge. Unset values fall back to IA defaults.
+  *
+  * Note that the parameters have no effect with single-shot wayfinding.
+  *
+  * @param {object} parameters tunables for snap-to-graph behaviour
+  * @param {number} parameters.neverSnapBeyondDistance
+  * Never snap a location to graph when it's beyond given distance, even if location uncertainty is bigger.
+  * Default: 10m
+  * @param {number} parameters.alwaysSnapWithinDistance
+  * Always snap a location to graph when it's within given distance, even if location uncertainty is smaller.
+  * Must not be greater than neverSnapBeyondDistance.
+  * Default: 3m
+  * @param {number} parameters.maxLocationUncertainty
+  * Maximum location uncertainty for snapping to be used.
+  * Must not be less than neverSnapBeyondDistance.
+  * Default is unset (no max uncertainty)
+  * @return {object} returns `this` to allow chaining
+  * @example IndoorAtlas.snapToGraphWithParameters({ neverSnapBeyondDistance: 10, alwaysSnapWithinDistance: 3});
+  */
+  this.snapToGraphWithParameters = function(parameters) {
+    snapParameters = parameters || {};
+    snapToGraphEnabled = true;
+    if (initialized) native('snapToGraphWithParameters', [snapParameters]);
     return self;
   };
 

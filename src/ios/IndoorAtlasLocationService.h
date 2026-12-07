@@ -110,6 +110,9 @@ typedef NSUInteger IndoorLocationTransitionType;
  */
 - (void)unlockFloor;
 
+- (void)snapToGraph:(BOOL)enabled;
+- (void)snapToGraphWithParameters:(IASnapParameters*)snapParameters;
+
 /**
  * Start monitoring wayfinding updates.
  * @param request A wayfinding request to destination.
