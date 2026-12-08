@@ -894,6 +894,32 @@
     [self.IAlocationInfo lockIndoors:indoors];
 }
 
+- (void)snapToGraph:(CDVInvokedUrlCommand *)command
+{
+    NSString *oEnabled = [command argumentAtIndex:0];
+    bool enabled = [oEnabled boolValue];
+    [self.IAlocationInfo snapToGraph:enabled];
+}
+
+- (void)snapToGraphWithParameters:(CDVInvokedUrlCommand *)command
+{
+    NSDictionary *jsonParameters = [command argumentAtIndex:0];
+    if (!jsonParameters) {
+        jsonParameters = @{};
+    }
+    IASnapParameters *snapParameters = [IASnapParameters new];
+    if (jsonParameters[@"neverSnapBeyondDistance"]) {
+        snapParameters.neverSnapBeyondDistance = @([jsonParameters[@"neverSnapBeyondDistance"] doubleValue]);
+    }
+    if (jsonParameters[@"alwaysSnapWithinDistance"]) {
+        snapParameters.alwaysSnapWithinDistance = @([jsonParameters[@"alwaysSnapWithinDistance"] doubleValue]);
+    }
+    if (jsonParameters[@"maxLocationUncertainty"]) {
+        snapParameters.maxLocationUncertainty = @([jsonParameters[@"maxLocationUncertainty"] doubleValue]);
+    }
+    [self.IAlocationInfo snapToGraphWithParameters:snapParameters];
+}
+
 - (void)watchIBeacons:(CDVInvokedUrlCommand *)command
 {
     self.beaconScanCallbackID = command.callbackId;
