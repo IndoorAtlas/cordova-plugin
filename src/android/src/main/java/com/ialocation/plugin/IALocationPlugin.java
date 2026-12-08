@@ -1061,6 +1061,16 @@ public class IALocationPlugin extends CordovaPlugin {
     }
 
     @ReactMethod
+    public void snapToGraph(ReadableArray args, Callback success, Callback error) {
+        executeReactMethod("snapToGraph", args, success, error);
+    }
+
+    @ReactMethod
+    public void snapToGraphWithParameters(ReadableArray args, Callback success, Callback error) {
+        executeReactMethod("snapToGraphWithParameters", args, success, error);
+    }
+
+    @ReactMethod
     public void watchIBeacons(ReadableArray args, Callback success, Callback error) {
         executeReactMethod("watchIBeacons", args, success, error);
     }
