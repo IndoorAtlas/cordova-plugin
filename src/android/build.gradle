@@ -24,11 +24,15 @@ repositories {
     maven {
         url "https://dl.cloudsmith.io/public/indooratlas/mvn-public/maven/"
     }
+    maven {
+        url "https://dl.cloudsmith.io/public/indooratlas/mvn-public-beta/maven/"
+    }
 }
 
 dependencies {
     implementation 'com.android.support:appcompat-v7:27.0.2'
-    implementation 'com.indooratlas.android:indooratlas-android-sdk:3.8.1@aar'
+    //implementation 'com.indooratlas.android:indooratlas-android-sdk:3.8.1@aar'
+    implementation 'com.indooratlas.android:indooratlas-android-sdk:3.8.2-beta-1933@aar'
     implementation 'com.facebook.react:react-native:+'
     implementation project(':react-native-cordova')
 }

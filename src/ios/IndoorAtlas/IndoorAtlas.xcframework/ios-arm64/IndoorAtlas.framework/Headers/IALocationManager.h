@@ -279,6 +279,33 @@ INDOORATLAS_API
 @end
 
 /**
+ * Control how a location output may be moved ("snapped") onto the nearest wayfinding graph edge.
+ * Unset values fall back to IA defaults.
+ *
+ * Note that the parameters have no effect with single-shot wayfinding.
+ */
+INDOORATLAS_API
+@interface IASnapParameters : NSObject <IABeta>
+/**
+ * Never snap a location to graph when it's beyond given distance, even if location uncertainty is bigger.
+ * Default: 10m
+ */
+@property (nonatomic, strong, nullable) NSNumber *neverSnapBeyondDistance;
+/**
+ * Always snap a location to graph when it's within given distance, even if location uncertainty is smaller.
+ * Must not be greater than neverSnapBeyondDistance.
+ * Default: 3m
+ */
+@property (nonatomic, strong, nullable) NSNumber *alwaysSnapWithinDistance;
+/**
+ * Maximum location uncertainty for snapping to be used.
+ * Must not be less than neverSnapBeyondDistance.
+ * Default is unset (no max uncertainty)
+ */
+@property (nonatomic, strong, nullable) NSNumber *maxLocationUncertainty;
+@end
+
+/**
  * Provides wayfinding destination for the SDK. Optionally <IAWayfindingTags> can be used to apply tag based filtering in routing.
  */
 INDOORATLAS_API
@@ -689,6 +716,7 @@ INDOORATLAS_API
  * You should update the route each time location changes to keep it in sync.
  *
  * If this method is used while also using IndoorAtlas wayfinding, the route will not be updated automatically anymore.
+ * Note that snap-to-graph for location outputs is only supported with IndoorAtlas wayfinding.
  *
  * @param route The current route graph from the current location
  */
@@ -954,6 +982,21 @@ INDOORATLAS_API
 - (void)lockIndoors:(bool)lockIndoor;
 
 /**
+ * Enable or disable snap-to-graph, which snaps location output to the nearest point on the wayfinding graph or route.
+ * Note that snapping has no effect with single-shot wayfinding.
+ *
+ * @param enabled whether snap-to-graph should be enabled
+ */
+- (void)snapToGraph:(bool)enabled NS_SWIFT_NAME(snapToGraph(enabled:));
+/**
+ * Enable snap-to-graph with given parameters.
+ * Note that snapping has no effect with single-shot wayfinding.
+ *
+ * @param parameters tunables for snap-to-graph behaviour
+ */
+- (void)snapToGraphWithParameters:(nonnull IASnapParameters*)parameters NS_SWIFT_NAME(snapToGraph(parameters:));
+
+/**
  * @name Authenticate your session
  */
 
@@ -989,6 +1032,8 @@ INDOORATLAS_API
  * Call this method whenever your code no longer needs to receive location-related events. Disabling event delivery gives the receiver the option of disabling the
  * appropriate hardware (and thereby saving power) when no clients need location data. You can always restart the generation of location updates by calling the
  * <startUpdatingLocation> method again.
+ *
+ * Note that stopping location updates also resets indoor lock, floor lock and snap-to-graph states,
  */
 - (void)stopUpdatingLocation;
 

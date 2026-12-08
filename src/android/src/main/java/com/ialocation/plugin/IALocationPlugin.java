@@ -22,6 +22,7 @@ import com.indooratlas.android.sdk.IARoute;
 import com.indooratlas.android.sdk.IAOrientationRequest;
 import com.indooratlas.android.sdk.IAOrientationListener;
 import com.indooratlas.android.sdk.IARadioScanRequest;
+import com.indooratlas.android.sdk.IASnapParameters;
 import com.indooratlas.android.sdk.IAWayfindingListener;
 import com.indooratlas.android.sdk.IAWayfindingRequest;
 import com.indooratlas.android.sdk.IAWayfindingTags;
@@ -254,6 +255,12 @@ public class IALocationPlugin extends CordovaPlugin {
             } else if ("lockIndoors".equals(action)) {
               boolean locked = args.getBoolean(0);
               lockIndoors(locked);
+            } else if ("snapToGraph".equals(action)) {
+              boolean enabled = args.getBoolean(0);
+              snapToGraph(enabled);
+            } else if ("snapToGraphWithParameters".equals(action)) {
+              JSONObject snapParameters = args.getJSONObject(0);
+              snapToGraphWithParameters(snapParameters);
             } else if ("watchIBeacons".equals(action)) {
               watchIBeacons(callbackContext);
             } else if ("clearIBeaconWatch".equals(action)) {
@@ -557,6 +564,46 @@ public class IALocationPlugin extends CordovaPlugin {
         });
     }
 
+    private void snapToGraph(final boolean enabled) {
+        cordova.getActivity().runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+              mLocationManager.snapToGraph(enabled);
+            }
+        });
+    }
+
+    private IASnapParameters snapParametersFromJsonObject(JSONObject snapParameters) {
+        if (snapParameters == null || snapParameters.length() == 0) {
+            return IASnapParameters.DEFAULT;
+        }
+        try {
+            IASnapParameters.Builder builder = new IASnapParameters.Builder();
+            if (snapParameters.has("neverSnapBeyondDistance")) {
+                builder.withNeverSnapBeyondDistance((float) snapParameters.getDouble("neverSnapBeyondDistance"));
+            }
+            if (snapParameters.has("alwaysSnapWithinDistance")) {
+                builder.withAlwaysSnapWithinDistance((float) snapParameters.getDouble("alwaysSnapWithinDistance"));
+            }
+            if (snapParameters.has("maxLocationUncertainty")) {
+                builder.withMaxLocationUncertainty((float) snapParameters.getDouble("maxLocationUncertainty"));
+            }
+            return builder.build();
+        } catch (JSONException e) {
+            Log.e(TAG, "error reading snap parameters: " + e.getMessage());
+            throw new IllegalStateException(e.getMessage());
+        }
+    }
+
+    private void snapToGraphWithParameters(JSONObject snapParameters) {
+        final IASnapParameters params = snapParametersFromJsonObject(snapParameters);
+        cordova.getActivity().runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+              mLocationManager.snapToGraph(params);
+            }
+        });
+    }
     /**
      * Set sensitivities for orientation and heading filter
      */
@@ -1011,6 +1058,16 @@ public class IALocationPlugin extends CordovaPlugin {
     @ReactMethod
     public void lockIndoors(ReadableArray args, Callback success, Callback error) {
         executeReactMethod("lockIndoors", args, success, error);
+    }
+
+    @ReactMethod
+    public void snapToGraph(ReadableArray args, Callback success, Callback error) {
+        executeReactMethod("snapToGraph", args, success, error);
+    }
+
+    @ReactMethod
+    public void snapToGraphWithParameters(ReadableArray args, Callback success, Callback error) {
+        executeReactMethod("snapToGraphWithParameters", args, success, error);
     }
 
     @ReactMethod
