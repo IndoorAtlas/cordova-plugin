@@ -1,27 +1,36 @@
-// swift-tools-version:5.9
-
+// swift-tools-version: 6.0
 import PackageDescription
 
 let package = Package(
-    name: "cordova-plugin-indooratlas",
-    platforms: [.iOS(.v13)],
+    name: "RCTIndoorAtlas",
+    platforms: [.iOS("15.1")],
     products: [
-        .library(name: "cordova-plugin-indooratlas", targets: ["cordova-plugin-indooratlas"])
+        .library(name: "RCTIndoorAtlas", targets: ["RCTIndoorAtlas"]),
     ],
     dependencies: [
-        // This must be included as a dependency, with this format for it to work.
-        .package(url: "https://github.com/apache/cordova-ios.git", branch: "master"),
-        .package(url: "https://github.com/IndoorAtlas/ios-spm.git", exact: "3.8.2-beta")
+        .package(name: "ReactNative", path: "../../../../xcframeworks"),
+        .package(name: "React-GeneratedCode", path: "../../../ios"),
+        .package(name: "RCTCordova", path: "../RCTCordova")
     ],
     targets: [
+        .binaryTarget(
+            name: "IndoorAtlas",
+            path: "src/ios/IndoorAtlas/IndoorAtlas.xcframework"
+        ),
         .target(
-            name: "cordova-plugin-indooratlas",
+            name: "RCTIndoorAtlas",
             dependencies: [
-                .product(name: "Cordova", package: "cordova-ios"),
-                .product(name: "IndoorAtlas", package: "ios-spm")
+                "IndoorAtlas",
+                .product(name: "RCTCordova", package: "RCTCordova"),
+                .product(name: "ReactHeaders", package: "ReactNative"),
+                .product(name: "ReactNativeHeaders", package: "ReactNative"),
+                .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"),
+                .product(name: "ReactAppHeaders", package: "React-GeneratedCode"),
             ],
             path: "src/ios",
-            resources: [],
+            exclude: [
+                "IndoorAtlas"
+            ],
             publicHeadersPath: ".",
             linkerSettings: [
                 .linkedFramework("CFNetwork"),

@@ -16,7 +16,11 @@
   ],
   "author": "IndoorAtlas",
   "license": "Apache 2.0",
+  "swiftpmConfig": {
+    "name": "RCTIndoorAtlas",
+    "dependencies": ["@remobile/react-native-cordova"]
+  },
   "dependencies": {
-    "@remobile/react-native-cordova": "github:IndoorAtlas/react-native-cordova"
+    "@remobile/react-native-cordova": "github:IndoorAtlas/react-native-cordova#spm"
   }
 }
