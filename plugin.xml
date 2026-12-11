@@ -60,11 +60,23 @@
 
   <!-- ios -->
   <platform name="ios" package="swift">
+    <config-file target="*-Info.plist" parent="NSLocationAlwaysAndWhenInUseUsageDescription">
+      <string>Platform location requested for better indoor positioning experience.</string>
+    </config-file>
+    <config-file target="*-Info.plist" parent="NSLocationAlwaysUsageDescription">
+      <string>Platform location requested for better indoor positioning experience.</string>
+    </config-file>
     <config-file target="*-Info.plist" parent="NSLocationWhenInUseUsageDescription">
       <string>Platform location requested for better indoor positioning experience.</string>
     </config-file>
     <config-file target="*-Info.plist" parent="NSMotionUsageDescription">
       <string>Device motion requested for better indoor positioning experience.</string>
+    </config-file>
+    <config-file target="*-Info.plist" parent="NSBluetoothAlwaysUsageDescription">
+      <string>Bluetooth access requested for better indoor positioning experience.</string>
+    </config-file>
+    <config-file target="*-Info.plist" parent="NSBluetoothPeripheralUsageDescription">
+      <string>Bluetooth peripheral access requested for better indoor positioning experience.</string>
     </config-file>
     <framework src="CFNetwork.framework"/>
     <framework src="CoreLocation.framework"/>
