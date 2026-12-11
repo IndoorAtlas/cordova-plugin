@@ -59,7 +59,7 @@
   </js-module>
 
   <!-- ios -->
-  <platform name="ios">
+  <platform name="ios" package="swift">
     <config-file target="*-Info.plist" parent="NSLocationWhenInUseUsageDescription">
       <string>Platform location requested for better indoor positioning experience.</string>
     </config-file>
