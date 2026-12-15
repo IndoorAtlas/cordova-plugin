@@ -1,6 +1,6 @@
 require 'json'
 
-package = JSON.parse(File.read(File.join(__dir__, '../../package.json')))
+package = JSON.parse(File.read(File.join(__dir__, '/package.json')))
 
 Pod::Spec.new do |s|
   s.name         = "RCTIndoorAtlas"
@@ -13,10 +13,10 @@ Pod::Spec.new do |s|
   s.platform     = :ios, "12.0"
 
   s.source         = { :git => '' }
-  s.source_files   = '**/*.{h,m}'
-  s.preserve_paths = '**/*.{h,m}'
+  s.source_files   = 'src/ios/**/*.{h,m}'
+  s.preserve_paths = 'src/ios/**/*.{h,m}'
 
-  s.ios.vendored_frameworks = 'IndoorAtlas/IndoorAtlas.xcframework'
+  s.ios.vendored_frameworks = 'src/ios/IndoorAtlas/IndoorAtlas.xcframework'
 
   s.dependency 'RCTCordova'
 end
