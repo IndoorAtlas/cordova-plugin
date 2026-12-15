@@ -21,6 +21,6 @@
     "dependencies": ["@remobile/react-native-cordova"]
   },
   "dependencies": {
-    "@remobile/react-native-cordova": "github:IndoorAtlas/react-native-cordova#spm"
+    "@remobile/react-native-cordova": "github:IndoorAtlas/react-native-cordova"
   }
 }
