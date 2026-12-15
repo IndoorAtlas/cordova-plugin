@@ -1,3 +1,10 @@
+Version 3.8.2 - December 2026
+----------------
+ * Update IndoorAtlas SDKs to 3.8.2
+ * Implement snapToGraph() APIs from SDK 3.8.2
+ * iOS: added SPM support
+ * iOS: enabled all permissions by default in Info.plist
+
 Version 3.8.1 - June 2026
 ----------------
  * Update IndoorAtlas SDKs to 3.8.1

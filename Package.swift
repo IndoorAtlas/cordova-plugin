@@ -11,7 +11,7 @@ let package = Package(
     dependencies: [
         // This must be included as a dependency, with this format for it to work.
         .package(url: "https://github.com/apache/cordova-ios.git", branch: "master"),
-        .package(url: "https://github.com/IndoorAtlas/ios-spm.git", exact: "3.8.2-beta")
+        .package(url: "https://github.com/IndoorAtlas/ios-spm.git", exact: "3.8.2")
     ],
     targets: [
         .target(
