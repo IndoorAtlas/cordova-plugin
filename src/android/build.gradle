@@ -44,8 +44,7 @@ if (cordovaProjectPath == null) {
 }
 
 dependencies {
-    //implementation 'com.indooratlas.android:indooratlas-android-sdk:3.8.1@aar'
-    implementation 'com.indooratlas.android:indooratlas-android-sdk:3.8.2-beta-1933@aar'
+    implementation 'com.indooratlas.android:indooratlas-android-sdk:3.8.2@aar'
     implementation 'com.facebook.react:react-native:+'
     if (cordovaProjectPath != null) {
         implementation project(cordovaProjectPath)
