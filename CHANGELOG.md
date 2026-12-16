@@ -3,7 +3,29 @@ Version 3.8.2 - December 2026
  * Update IndoorAtlas SDKs to 3.8.2
  * Implement snapToGraph() APIs from SDK 3.8.2
  * iOS: added SPM support
- * iOS: enabled all permissions by default in Info.plist
+ * Autolinking support (!)
+
+**NOTE:** due to changes required by autolinking, some manual steps may be required:
+
+ Make sure `package.json` also includes the `react-native-cordova` dependency:
+
+ ```
+ "@remobile/react-native-cordova": "https://github.com/IndoorAtlas/react-native-cordova",
+ "react-native-indooratlas": "https://github.com/IndoorAtlas/cordova-plugin.git#react-native",
+ ```
+
+iOS - for CocoaPods `Podfile`, the paths have changed, they should now be:
+
+```
+pod 'RCTCordova', :path => '../node_modules/@remobile/react-native-cordova'
+pod 'RCTIndoorAtlas', :path => '../node_modules/react-native-indooratlas'
+```
+
+Android - remove manual linking to avoid duplicate linking error:
+
+Remove any references to `:react-native-cordova` and `:react-native-indooratlas` from the gradle build files  `android/settings.gradle` and `android/app/build.gradle`.
+Remove `RCTIndoorAtlasPackage` from package list in your `MainApplication.java`.
+
 
 Version 3.8.1 - June 2026
 ----------------
@@ -16,6 +38,7 @@ Version 3.8.0 - March 2026
 Version 3.7.2 - November 2025
 ----------------
  * Update IndoorAtlas SDKs to 3.7.2
+ * Android: ignore clear/remove* actions after onDestroy()
 
 Version 3.7.1 - June 2025
 ----------------
@@ -31,6 +54,9 @@ Version 3.7.0 - February 2025
 Version 3.6.8 - August 2024
 ----------------
  * Update IndoorAtlas SDKs to 3.6.11
+ * Now uses IA fork of @remobile/react-native-cordova
+ * Fix lat/lon parameters getting truncated in addDynamicGeofence, requestWayfindingRoute and setPosition APIs
+ * Now supports also npm install (previously only yarn install was supported)
 
 Version 3.6.7 - June 2024
 ----------------
@@ -38,7 +64,6 @@ Version 3.6.7 - June 2024
 
 Version 3.6.6 - May 2024
 ----------------
- * Add `NSMotionUsageDescription` declaration for iOS
  * Add radio scan callbacks API (NOTE! To enable the callbacks, please contact IndoorAtlas support)
 
 Version 3.6.5 - May 2024
@@ -60,6 +85,7 @@ Version 3.6.2 - December 2023
 Version 3.6.1 - October 2023
 ----------------
  * Update IndoorAtlas SDKs to 3.6.4
+ * add workaround to support Android Gradle buildtools version 33
 
 Version 3.6.0 - June 2023
 ----------------
@@ -74,7 +100,6 @@ Version 3.5.0 - August 2022
  * Update IndoorAtlas SDKs to 3.5.5
  * iOS: fix JSON serialization issue with position object
  * Android: add BLUETOOTH_SCAN permission. The plugin now requires compile and target sdk version 31
- * Now requires Cordova version 11.0.0 or higher
 
 Version 3.4.5 - February 2022
 ----------------
@@ -84,6 +109,7 @@ Version 3.4.5 - February 2022
 Version 3.4.4 - September 2021
 ----------------
  * Update IndoorAtlas SDKs to 3.4.9
+ * Fix broken package.json in last release
 
 Version 3.4.3 - June 2021
 ----------------

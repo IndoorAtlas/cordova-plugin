@@ -1,3 +1,15 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace "com.indooratlas.android.sdk.reactnative"
+    compileSdkVersion 31
+
+    defaultConfig {
+        versionCode 1
+        versionName "1.0"
+    }
+}
+
 repositories {
     mavenCentral()
     maven {
@@ -8,7 +20,33 @@ repositories {
     }
 }
 
+// Prefer the autolinked project: when the app both autolinks the package and
+// includes it manually (':react-native-cordova'), depending on the manual one
+// puts two projects with the same directory in the build and Gradle fails.
+def cordovaProjectPath = [':remobile_react-native-cordova', ':react-native-cordova']
+        .find { rootProject.findProject(it) != null }
+
+// Fallback for apps where @remobile/react-native-cordova (a transitive
+// dependency of this plugin) is neither autolinked nor included manually:
+// compile its resource-free Java sources into this module.
+def cordovaSources = [
+        file('../../node_modules/@remobile/react-native-cordova/android/src/main/java'),
+        file('../../../@remobile/react-native-cordova/android/src/main/java'),
+].find { it.exists() }
+
+if (cordovaProjectPath == null && cordovaSources == null) {
+    throw new GradleException(
+        "react-native-indooratlas requires @remobile/react-native-cordova. " +
+        "Install it, or include ':react-native-cordova' in settings.gradle.")
+}
+if (cordovaProjectPath == null) {
+    android.sourceSets.main.java.srcDir(cordovaSources)
+}
+
 dependencies {
-    implementation 'com.android.support:appcompat-v7:27.0.2'
     implementation 'com.indooratlas.android:indooratlas-android-sdk:3.8.2@aar'
+    implementation 'com.facebook.react:react-native:+'
+    if (cordovaProjectPath != null) {
+        implementation project(cordovaProjectPath)
+    }
 }

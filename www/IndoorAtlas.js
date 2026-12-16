@@ -1,5 +1,5 @@
 /**
- * # IndoorAtlas Cordova plugin v3
+ * # IndoorAtlas Cordova/React.Native plugin v3
  *
  * All functions that are part of the IndoorAtlas Cordova plugin are scoped
  * under the `IndoorAtlas` singleton object. For example the function
@@ -19,8 +19,9 @@
  *
  * First, add IndoorAtlas plugin to the `config.xml` file of your project
  * ```xml
- * <plugin name="cordova-plugin-indooratlas" spec="git+https://github.com/IndoorAtlas/cordova-plugin.git" />
+ * <plugin name="react-native-plugin-indooratlas" spec="git+https://github.com/IndoorAtlas/cordova-plugin.git#react-native" />
  * ```
+ * TODO react.native
  * Then you can initialize in Cordova's "deviceready" callback or later, e.g.,
  * ```javascript
  * document.addEventListener('deviceready', () => {
@@ -42,8 +43,11 @@
  */
 var ___; // this dummy variable helps with automatic docs generation
 
-var cordovaExec = require('cordova/exec');
-var cordovaPluginMetadata = require("cordova/plugin_list").metadata;
+// react.native
+var pluginVersion = require('react-native-indooratlas/package.json').version;
+var cordovaExec = require('@remobile/react-native-cordova').exec;
+import { NativeEventEmitter, NativeModules, Platform } from 'react-native';
+var eventEmitter = new NativeEventEmitter(NativeModules.IndoorAtlas);
 var Position = require('./Position');
 var RegionChangeObserver = require('./RegionChangeObserver');
 var CurrentStatus = require('./CurrentStatus');
@@ -59,14 +63,6 @@ var WayfindingTags = require('./WayfindingTags');
 
 var DEFAULT_WATCH_ID = 'default-watch';
 var DEFAULT_REGION_WATCH_ID = 'default-region-watch';
-
-function getDeviceType() {
-  var deviceType = (navigator.userAgent.match(/iPad/i))  == "iPad" ? "iPad" :
-                   (navigator.userAgent.match(/iPhone/i))  == "iPhone" ? "iPhone" :
-                   (navigator.userAgent.match(/Android/i)) == "Android" ? "Android" :
-                   (navigator.userAgent.match(/BlackBerry/i)) == "BlackBerry" ? "BlackBerry" : "null";
-  return deviceType;
-}
 
 function isNumber(value) {
   return typeof value === 'number' && isFinite(value);
@@ -84,7 +80,8 @@ function isNonNegativeNumber(value) {
 function IndoorAtlas() {
 
   // --- Private state variables
-
+  // react.native
+  var subscriptions = {};
   var callbacks = {};
   var initialized = false;
   var indoorLock = null;
@@ -117,6 +114,7 @@ function IndoorAtlas() {
     }
   }
 
+  // react.native
   function native(methodName, options, onSuccess) {
       function successCallback(result) {
         if (debug) debug(methodName + " completed " + JSON.stringify(result));
@@ -124,6 +122,10 @@ function IndoorAtlas() {
       }
 
       if (debug) debug('executing '+methodName+'(' + JSON.stringify(options) + ')');
+      if (subscriptions[methodName]) {
+        subscriptions[methodName].remove();
+      }
+      subscriptions[methodName] = eventEmitter.addListener(methodName, successCallback);
       cordovaExec(successCallback, error, 'IndoorAtlas', methodName, options);
   }
 
@@ -231,7 +233,7 @@ function IndoorAtlas() {
     native('removeStatusCallback', []);
     native('removeWayfindingUpdates', []); // just in case
     native('clearIBeaconWatch', []);
-    if (getDeviceType() === 'Android') {
+    if (Platform.OS === 'android') {
       native('clearWifiWatch', []);
     }
 
@@ -260,7 +262,7 @@ function IndoorAtlas() {
   }
 
   function watchWifis() {
-    if (getDeviceType() !== 'Android') {
+    if (Platform.OS !== 'android') {
       if (debug) debug('Wifi scan callback only available on Android');
       return;
     }
@@ -273,7 +275,7 @@ function IndoorAtlas() {
   }
 
   function clearWifiWatch() {
-    if (getDeviceType() !== 'Android') {
+    if (Platform.OS !== 'android') {
       return;
     }
     native('clearWifiWatch', []);
@@ -297,6 +299,7 @@ function IndoorAtlas() {
   /**
    * Initializes IndoorAtlas location manager object with provided API key.
    * Must be called before using other methods. Should be called in Cordova's
+   * TODO react.native
    * [deviceready](https://cordova.apache.org/docs/en/9.x/cordova/events/events.html#deviceready)
    * callback or later.
    *
@@ -342,8 +345,8 @@ function IndoorAtlas() {
 
     var config = [apiKey, 'dummy-secret'];
     // plugin version
-    config.push(cordovaPluginMetadata['cordova-plugin-indooratlas']);
-    if (getDeviceType() == 'Android') {
+    config.push(pluginVersion);
+    if (Platform.OS === 'android') {
       // get permission
       native('getPermissions', [], function () {
         native('initializeIndoorAtlas', config, initSuccess);
@@ -424,6 +427,12 @@ function IndoorAtlas() {
     delete callbacks.onIBeaconScan;
     delete callbacks.onWifiScan;
     delete callbacks.onStatus;
+    // react.native
+    for (const [_, value] of Object.entries(subscriptions)) {
+      value.remove();
+    }
+    subscriptions = {};
+
     return self;
   };
 
