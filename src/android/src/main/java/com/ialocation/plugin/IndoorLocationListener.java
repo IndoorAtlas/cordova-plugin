@@ -398,7 +398,7 @@ public class IndoorLocationListener extends IARadioScanListener implements IALoc
     @Override
     public void onLocationChanged(IALocation iaLocation) {
         JSONObject locationData;
-        Log.w(TAG, "Got location");
+        Log.d(TAG, "Got location");
         locationData = getLocationJSONFromIALocation(iaLocation);
         lastKnownLocation = iaLocation;
         sendResult(locationData);

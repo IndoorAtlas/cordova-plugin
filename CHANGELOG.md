@@ -1,3 +1,32 @@
+Version 3.8.2 - December 2026
+----------------
+ * Update IndoorAtlas SDKs to 3.8.2
+ * Implement snapToGraph() APIs from SDK 3.8.2
+ * iOS: added SPM support
+ * Autolinking support (!)
+
+**NOTE:** due to changes required by autolinking, some manual steps may be required:
+
+ Make sure `package.json` also includes the `react-native-cordova` dependency:
+
+ ```
+ "@remobile/react-native-cordova": "https://github.com/IndoorAtlas/react-native-cordova",
+ "react-native-indooratlas": "https://github.com/IndoorAtlas/cordova-plugin.git#react-native",
+ ```
+
+iOS - for CocoaPods `Podfile`, the paths have changed, they should now be:
+
+```
+pod 'RCTCordova', :path => '../node_modules/@remobile/react-native-cordova'
+pod 'RCTIndoorAtlas', :path => '../node_modules/react-native-indooratlas'
+```
+
+Android - remove manual linking to avoid duplicate linking error:
+
+Remove any references to `:react-native-cordova` and `:react-native-indooratlas` from the gradle build files  `android/settings.gradle` and `android/app/build.gradle`.
+Remove `RCTIndoorAtlasPackage` from package list in your `MainApplication.java`.
+
+
 Version 3.8.1 - June 2026
 ----------------
  * Update IndoorAtlas SDKs to 3.8.1

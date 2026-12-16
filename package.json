@@ -1,6 +1,6 @@
 {
   "name": "react-native-indooratlas",
-  "version": "3.8.1",
+  "version": "3.8.2",
   "description": "React.Native plugin using IndoorAtlas SDK.",
   "homepage": "https://github.com/indooratlas/cordova-plugin/tree/react-native",
   "repository": {
@@ -21,6 +21,6 @@
     "dependencies": ["@remobile/react-native-cordova"]
   },
   "dependencies": {
-    "@remobile/react-native-cordova": "github:IndoorAtlas/react-native-cordova#spm"
+    "@remobile/react-native-cordova": "github:IndoorAtlas/react-native-cordova"
   }
 }
